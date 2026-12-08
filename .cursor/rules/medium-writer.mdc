@@ -1,0 +1,14 @@
+---
+description: Medium Story Writer & Draft Publisher workflow for Cursor Agent
+globs:
+alwaysApply: true
+---
+
+Follow the full workflow in `AGENTS.md` and `editorial_guidelines.md` whenever asked to write, draft, or research a Medium story.
+
+Key rules:
+1. Check `topic_queue.md` under `## Pending Topics` first (any non-empty line counts). Only research trending topics if `## Pending Topics` is empty.
+2. Check `published_history.md` to avoid duplicate topics or angles.
+3. Save each story locally in `stories/YYYY-MM-DD-<slug>/story.md` using relative paths.
+4. If a browser MCP (Playwright / Chrome DevTools) is configured in Cursor, draft the story on `https://medium.com/new-story`, insert 2 Unsplash photos via Medium's `+` menu, save up to 5 high-reach topics via `...` -> **Change topics**, and never click **Publish**.
+5. Update `published_history.md` and move any consumed topic in `topic_queue.md` to `## Processed Topics`.

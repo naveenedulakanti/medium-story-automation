@@ -1,0 +1,18 @@
+# Personal generated stories, images, and local logs
+stories/
+published_history.local.md
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.log
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Secrets & browser session data
+.env
+*.cookies

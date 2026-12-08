@@ -1,0 +1,23 @@
+{
+  "builtin": "schedule",
+  "restart_policy": "always",
+  "args": [
+    "CRON_TZ=<YOUR_IANA_TIMEZONE e.g. Asia/Kolkata or America/New_York> 0 9 * * *",
+    "--reuse-conversation",
+    "agentapi",
+    "new-conversation",
+    "--",
+    "Act as an expert Medium writer and content strategist. Follow AGENTS.md and editorial_guidelines.md inside <YOUR_PROJECT_PATH> strictly:\n1. Read <YOUR_PROJECT_PATH>/editorial_guidelines.md, <YOUR_PROJECT_PATH>/topic_queue.md, and <YOUR_PROJECT_PATH>/published_history.md.\n2. STRICT QUEUE CHECK FIRST: Inspect <YOUR_PROJECT_PATH>/topic_queue.md under '## Pending Topics' (before '## Processed Topics'). Treat ANY non-empty line there as a pending item and ALWAYS use the FIRST pending item. Only if '## Pending Topics' has ZERO items should you search the web for current trending topics across all sectors not in published_history.md.\n3. Research thoroughly and write an original 800-1400 word SEO-friendly Medium story with headline, subtitle, hook, subheadings, and up to 5 high-reach Medium topics.\n4. Save story.md (and 2 generated 16:9 illustrations cover.jpg and section.jpg) inside <YOUR_PROJECT_PATH>/stories/YYYY-MM-DD-<slug>/.\n5. Copy story.md to <Artifact Directory Path>/browser_sandbox/references/story.md and invoke the browser subagent (Model: flash) to open https://medium.com/new-story (never call evaluate_script), enter title, subtitle, and body, insert 2 Unsplash photos via '+' -> 'Add an image from Unsplash', save up to 5 topics via '...' -> 'Change topics', and verify 'Draft Saved' without clicking Publish.\n6. Update <YOUR_PROJECT_PATH>/published_history.md and move any consumed topic in topic_queue.md to '## Processed Topics'."
+  ],
+  "description": "Runs daily at 9:00 AM (or on demand via Run Now), checking topic_queue.md first and saving a complete Medium draft with Unsplash images and topics.",
+  "display_name": "Medium Story Writer",
+  "agent_permissions": {
+    "workspace_uris": [
+      "file:///<YOUR_PROJECT_PATH_WITH_FORWARD_SLASHES>"
+    ],
+    "access_grants": [
+      "command(New-Item)",
+      "command(Copy-Item)"
+    ]
+  }
+}
